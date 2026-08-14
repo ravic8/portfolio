@@ -22,15 +22,15 @@ export default function BlogCard({ post }: { post: Blog }) {
 
           <div className="flex-1 min-w-0">
             <Link to={`/blog/${post.slug}`}>
-              <h3 className="text-lg font-semibold text-neutral-900">{post.title}</h3>
+              <h3 className="text-lg font-semibold text-ink">{post.title}</h3>
             </Link>
-            <div className="mt-1 text-xs text-neutral-500">{post.date}</div>
-            <p className="mt-2 text-neutral-700">{post.excerpt}</p>
+            <div className="mt-1 text-xs text-faint">{post.date}</div>
+            <p className="mt-2 text-muted">{post.excerpt}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {post.tags.map((t: string) => (
                 <span
                   key={t}
-                  className="text-xs rounded-full bg-neutral-100 px-2 py-1 text-neutral-700 border border-neutral-200"
+                  className="text-xs rounded-full bg-raised px-2 py-1 text-muted border border-line"
                 >
                   {t}
                 </span>

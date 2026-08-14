@@ -1,15 +1,12 @@
 import React from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { siteConfig, type Project } from "../config/siteConfig";
-import Lightbox from "../components/Lightbox";
+import Seo from "../components/Seo";
+import Reveal from "../components/Reveal";
 
 export default function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-
-  const [open, setOpen] = React.useState(false);
-  const [images, setImages] = React.useState<string[]>([]);
-  const [index, setIndex] = React.useState<number>(0);
 
   const projects = siteConfig.projects as Project[];
   const idx = projects.findIndex((p) => p.slug === slug);
@@ -24,106 +21,223 @@ export default function ProjectDetails() {
   const prev = projects[idx - 1];
   const next = projects[idx + 1];
 
-  function openGallery(start: number = 0) {
-    setImages(project.images ?? []);
-    setIndex(start);
-    setOpen(true);
-  }
-
   return (
     <>
-      {/* SEO per project */}
-      <title>{project.title} — {siteConfig.name}</title>
-      <meta name="description" content={project.summary} />
+      <Seo
+        title={`${project.title} — ${siteConfig.name}`}
+        description={project.summary}
+        path={`/projects/${project.slug}`}
+        type="article"
+      />
 
-      <article className="container-max py-10 md:py-14">
-        <div className="text-xs text-neutral-500">
-          <Link to="/projects" className="hover:underline">Projects</Link>
-          <span className="mx-2">/</span>
-          <span>{project.title}</span>
+      {/* Header */}
+      <header className="border-b border-line">
+        <div className="container-max py-12 sm:py-16">
+          <Reveal>
+            <nav className="flex items-center gap-2 font-mono text-2xs text-faint">
+              <Link to="/projects" className="transition hover:text-accent">
+                work
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-muted">{project.slug}</span>
+            </nav>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <span className="chip chip-accent">{project.status}</span>
+              <span className="chip">{project.category}</span>
+              {project.period && <span className="chip">{project.period}</span>}
+            </div>
+
+            <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+              {project.title}
+            </h1>
+            <p className="mt-2 font-mono text-xs text-faint">{project.kicker}</p>
+            <p className="mt-5 max-w-prose2 text-base leading-relaxed text-muted">
+              {project.summary}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              {project.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline"
+                >
+                  View source ↗
+                </a>
+              )}
+              {project.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                >
+                  Live site ↗
+                </a>
+              )}
+              {!project.repo && (
+                <span className="text-sm text-faint">
+                  Private repository — documented here without code.
+                </span>
+              )}
+            </div>
+          </Reveal>
         </div>
+      </header>
 
-        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-neutral-900">
-          {project.title}
-        </h1>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          {project.tech?.map((t) => (
-            <span key={t} className="rounded-full bg-neutral-100 px-3 py-1 text-xs text-neutral-700">
-              {t}
-            </span>
-          ))}
-        </div>
-
-        {project.images && project.images.length > 0 && (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {project.images.map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt={`${project.title} ${i + 1}`}
-                className="w-full rounded-2xl shadow-soft object-cover cursor-zoom-in"
-                onClick={() => openGallery(i)}
-              />
+      {/* Metrics band */}
+      {project.metrics && project.metrics.length > 0 && (
+        <section className="border-b border-line bg-surface/40">
+          <div className="container-max flex flex-wrap gap-x-14 gap-y-6 py-8">
+            {project.metrics.map((m) => (
+              <div key={m.label}>
+                <div className="metric-value">{m.value}</div>
+                <div className="metric-label">{m.label}</div>
+              </div>
             ))}
           </div>
-        )}
+        </section>
+      )}
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {project.problem && (
-            <section>
-              <h2 className="text-lg font-semibold">Problem</h2>
-              <p className="mt-2 text-neutral-700">{project.problem}</p>
-            </section>
-          )}
+      {/* Body */}
+      <article className="container-max py-14 sm:py-16">
+        <div className="grid gap-12 lg:grid-cols-[1fr_16rem] lg:gap-16">
+          <div className="min-w-0 space-y-12">
+            {project.problem && (
+              <Block eyebrow="01" title="The problem">
+                <p className="text-[15px] leading-relaxed text-muted">
+                  {project.problem}
+                </p>
+              </Block>
+            )}
 
-          <section>
-            <h2 className="text-lg font-semibold">Approach</h2>
-            <ul className="mt-2 list-disc pl-5 text-neutral-700">
-              {project.approach?.map((a, i) => <li key={i}>{a}</li>)}
-            </ul>
-          </section>
+            <Block eyebrow={project.problem ? "02" : "01"} title="Approach">
+              <NumberedList items={project.approach} />
+            </Block>
 
-          <section>
-            <h2 className="text-lg font-semibold">Challenges</h2>
-            <ul className="mt-2 list-disc pl-5 text-neutral-700">
-              {project.challenges?.map((c, i) => <li key={i}>{c}</li>)}
-            </ul>
-          </section>
+            {project.challenges?.length ? (
+              <Block eyebrow="03" title="What made it hard">
+                <NumberedList items={project.challenges} />
+              </Block>
+            ) : null}
 
-          <section>
-            <h2 className="text-lg font-semibold">Optimizations</h2>
-            <ul className="mt-2 list-disc pl-5 text-neutral-700">
-              {project.optimizations?.map((o, i) => <li key={i}>{o}</li>)}
-            </ul>
-          </section>
+            {project.optimizations?.length ? (
+              <Block eyebrow="04" title="Optimisations">
+                <NumberedList items={project.optimizations} />
+              </Block>
+            ) : null}
 
-          {project.impact && (
-            <section className="md:col-span-2">
-              <h2 className="text-lg font-semibold">Impact</h2>
-              <p className="mt-2 text-neutral-700">{project.impact}</p>
-            </section>
-          )}
+            {project.impact && (
+              <Block eyebrow="05" title="Outcome">
+                <p className="text-[15px] leading-relaxed text-muted">
+                  {project.impact}
+                </p>
+              </Block>
+            )}
+          </div>
+
+          {/* Sidebar */}
+          <aside className="lg:sticky lg:top-24 lg:self-start">
+            <div className="card">
+              <h2 className="font-mono text-2xs uppercase tracking-widest2 text-accent">
+                Stack
+              </h2>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {project.tech.map((t) => (
+                  <span key={t} className="chip">
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              {project.tags?.length ? (
+                <>
+                  <h2 className="mt-7 font-mono text-2xs uppercase tracking-widest2 text-accent">
+                    Domains
+                  </h2>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.map((t) => (
+                      <span key={t} className="chip">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+            </div>
+          </aside>
         </div>
 
-        <div className="mt-10 flex items-center justify-between text-sm text-neutral-600">
-          <div>
-            {prev && <Link to={`/projects/${prev.slug}`} className="underline">← {prev.title}</Link>}
-          </div>
-          <div>
-            {next && <Link to={`/projects/${next.slug}`} className="underline">{next.title} →</Link>}
-          </div>
-        </div>
+        {/* Prev / next */}
+        <nav className="mt-16 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
+          {prev ? (
+            <Link
+              to={`/projects/${prev.slug}`}
+              className="card card-hover group"
+            >
+              <div className="font-mono text-2xs text-faint">← Previous</div>
+              <div className="mt-1.5 text-sm font-medium text-ink transition group-hover:text-accent">
+                {prev.title}
+              </div>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link
+              to={`/projects/${next.slug}`}
+              className="card card-hover group sm:text-right"
+            >
+              <div className="font-mono text-2xs text-faint">Next →</div>
+              <div className="mt-1.5 text-sm font-medium text-ink transition group-hover:text-accent">
+                {next.title}
+              </div>
+            </Link>
+          )}
+        </nav>
       </article>
-
-      <Lightbox
-        open={open}
-        onClose={() => setOpen(false)}
-        images={images}
-        index={index}
-        onIndexChange={(i: number) => setIndex(i)}
-        title={project.title}
-      />
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function Block({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Reveal as="section">
+      <div className="flex items-baseline gap-3">
+        <span className="font-mono text-2xs text-accent">{eyebrow}</span>
+        <h2 className="text-xl font-semibold tracking-tight text-ink">
+          {title}
+        </h2>
+      </div>
+      <div className="mt-4">{children}</div>
+    </Reveal>
+  );
+}
+
+function NumberedList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((it, i) => (
+        <li key={i} className="flex gap-3">
+          <span
+            className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+            aria-hidden="true"
+          />
+          <span className="text-[15px] leading-relaxed text-muted">{it}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

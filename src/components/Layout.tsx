@@ -1,61 +1,124 @@
 import * as React from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
-import { siteConfig } from "../config/siteConfig";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import PageTransition from "./PageTransition";
+import { siteConfig } from "../config/siteConfig";
+import ThemeToggle from "./ThemeToggle";
 
-const linkClass =
-  "px-2 py-1 rounded-lg transition hover:bg-neutral-100 aria-[current=page]:text-neutral-900 aria-[current=page]:font-semibold";
-const mobileLinkClass =
-  "block w-full text-left px-4 py-3 text-base rounded-xl hover:bg-neutral-100 aria-[current=page]:font-semibold";
+const NAV = [
+  { to: "/", label: "Home", end: true },
+  { to: "/projects", label: "Work" },
+  { to: "/about", label: "About" },
+  { to: "/security", label: "Security" },
+  { to: "/contact", label: "Contact" },
+];
+
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  [
+    "relative px-3 py-2 text-sm transition-colors",
+    isActive ? "text-ink" : "text-muted hover:text-ink",
+  ].join(" ");
 
 export default function Layout() {
   const [open, setOpen] = React.useState(false);
+  const { pathname } = useLocation();
 
-  // close mobile menu on browser navigation
+  // Close the mobile sheet whenever the route changes.
+  React.useEffect(() => setOpen(false), [pathname]);
+
+  // Lock scroll behind the mobile sheet.
   React.useEffect(() => {
-    const onPop = () => setOpen(false);
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <div className="min-h-screen bg-[#f6f7f9] text-neutral-900">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-[#f6f7f9]/80 backdrop-blur supports-[backdrop-filter]:bg-[#f6f7f9]/60 border-b border-neutral-200/60">
-        <nav className="container-max flex h-14 items-center justify-between">
-          {/* Brand */}
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-accent-ink"
+      >
+        Skip to content
+      </a>
+
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-canvas/80 backdrop-blur-xl">
+        <nav className="container-max flex h-16 items-center justify-between gap-4">
           <Link
             to="/"
-            className="text-lg font-bold tracking-wide"
-            onClick={() => setOpen(false)}
+            className="group flex items-center gap-2.5"
+            aria-label={`${siteConfig.name} — home`}
           >
-            {siteConfig.authorName}
+            <span className="grid h-8 w-8 place-items-center rounded-lg border border-accent/40 bg-accent/10 font-mono text-xs font-semibold text-accent">
+              {siteConfig.initials}
+            </span>
+            <span className="font-mono text-sm tracking-tight text-ink">
+              raviteja
+              <span className="text-accent">.nb</span>
+            </span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8 text-[15px] font-medium">
-            <NavLink to="/" end className={linkClass}>Home</NavLink>
-            <NavLink to="/about" className={linkClass}>About</NavLink>
-            <NavLink to="/projects" className={linkClass}>Projects</NavLink>
-            <NavLink to="/blog" className={linkClass}>Blog</NavLink>
-            <NavLink to="/contact" className={linkClass}>Contact</NavLink>
+          <div className="hidden items-center gap-1 md:flex">
+            {NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={linkClass}
+              >
+                {({ isActive }) => (
+                  <>
+                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-x-2 -bottom-px h-px bg-accent"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            ))}
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden inline-flex items-center justify-center rounded-xl p-2 hover:bg-neutral-100"
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <a
+              href={siteConfig.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-outline hidden !py-2 text-xs sm:inline-flex"
+            >
+              Résumé
+            </a>
+            <button
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition hover:text-ink md:hidden"
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                {open ? (
+                  <path
+                    d="M6 6l12 12M18 6L6 18"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                ) : (
+                  <path
+                    d="M4 7h16M4 12h16M4 17h16"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                )}
+              </svg>
+            </button>
+          </div>
         </nav>
 
-        {/* Mobile menu */}
         <AnimatePresence>
           {open && (
             <motion.div
@@ -63,33 +126,93 @@ export default function Layout() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="md:hidden border-t border-neutral-200/70"
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden border-t border-line bg-canvas md:hidden"
             >
-              <div className="container-max py-2">
-                <nav className="flex flex-col gap-1">
-                  <NavLink to="/" end className={mobileLinkClass} onClick={() => setOpen(false)}>Home</NavLink>
-                  <NavLink to="/about" className={mobileLinkClass} onClick={() => setOpen(false)}>About</NavLink>
-                  <NavLink to="/projects" className={mobileLinkClass} onClick={() => setOpen(false)}>Projects</NavLink>
-                  <NavLink to="/blog" className={mobileLinkClass} onClick={() => setOpen(false)}>Blog</NavLink>
-                  <NavLink to="/contact" className={mobileLinkClass} onClick={() => setOpen(false)}>Contact</NavLink>
-                </nav>
+              <div className="container-max flex flex-col py-3">
+                {NAV.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      [
+                        "rounded-lg px-3 py-3 text-base transition",
+                        isActive
+                          ? "bg-raised text-ink"
+                          : "text-muted hover:bg-raised hover:text-ink",
+                      ].join(" ")
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+                <a
+                  href={siteConfig.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 rounded-lg px-3 py-3 text-base text-muted transition hover:bg-raised hover:text-ink"
+                >
+                  Résumé ↗
+                </a>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
 
-      {/* Page content */}
-      <main>
-        <PageTransition>
-          <Outlet />
-        </PageTransition>
+      <main id="main" className="flex-1">
+        <Outlet />
       </main>
 
-      {/* Footer */}
-      <footer className="py-10 text-center text-slate-500 text-sm">
-        © {new Date().getFullYear()} {siteConfig.authorName}
-      </footer>
+      <Footer />
     </div>
+  );
+}
+
+function Footer() {
+  const { links, name, email_g } = siteConfig;
+  return (
+    <footer className="mt-20 border-t border-line">
+      <div className="container-max flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="font-mono text-sm text-ink">
+            raviteja<span className="text-accent">.nb</span>
+          </div>
+          <p className="mt-1.5 text-sm text-faint">
+            {siteConfig.role} · India (IST)
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+          <FooterLink href={links.github}>GitHub</FooterLink>
+          <FooterLink href={links.linkedin}>LinkedIn</FooterLink>
+          <FooterLink href={links.leetcode}>LeetCode</FooterLink>
+          <FooterLink href={`mailto:${email_g}`}>Email</FooterLink>
+        </div>
+      </div>
+      <div className="container-max pb-8 text-2xs text-faint">
+        © {new Date().getFullYear()} {name}
+      </div>
+    </footer>
+  );
+}
+
+function FooterLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="text-muted transition hover:text-accent"
+    >
+      {children}
+    </a>
   );
 }
