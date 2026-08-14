@@ -1,29 +1,39 @@
 import React from "react";
 
-export default function CopyField({ label, value }: { label: string; value: string }) {
+export default function CopyField({
+  label,
+  value,
+}: {
+  label: string;
+  value: string;
+}) {
   const [copied, setCopied] = React.useState(false);
 
   async function onCopy() {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1200);
-    } catch {}
+      setTimeout(() => setCopied(false), 1400);
+    } catch {
+      /* clipboard unavailable — the value stays visible and selectable */
+    }
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="font-medium text-neutral-800">{label}:</span>
-      <code className="rounded bg-neutral-100 px-2 py-1 text-sm text-neutral-700 border border-neutral-200">
-        {value}
-      </code>
-      <button
-        onClick={onCopy}
-        className="text-xs rounded border border-neutral-200 bg-white px-2 py-1 hover:bg-neutral-50"
-        aria-label={`Copy ${label}`}
-      >
-        {copied ? "Copied" : "Copy"}
-      </button>
+    <div className="rounded-lg border border-line bg-raised px-3 py-2.5">
+      <div className="text-2xs uppercase tracking-wider text-faint">{label}</div>
+      <div className="mt-1 flex items-center justify-between gap-3">
+        <code className="min-w-0 truncate font-mono text-sm text-ink">
+          {value}
+        </code>
+        <button
+          onClick={onCopy}
+          className="shrink-0 font-mono text-2xs text-muted transition hover:text-accent"
+          aria-label={`Copy ${label}`}
+        >
+          {copied ? "copied ✓" : "copy"}
+        </button>
+      </div>
     </div>
   );
 }
