@@ -28,7 +28,6 @@ export default function Seo({
   return (
     <>
       <title>{title}</title>
-      <meta name="description" content={description} />
       <link rel="canonical" href={url} />
 
       <meta property="og:type" content={type} />
