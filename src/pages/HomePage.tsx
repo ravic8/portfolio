@@ -2,15 +2,16 @@ import Seo from "../components/Seo";
 import { siteConfig } from "../config/siteConfig";
 
 const { bio, demos, education, name, skills } = siteConfig;
+const [intro, ...projects] = bio;
 
 export default function HomePage() {
   return (
     <>
-      <Seo title={siteConfig.title} description={bio} />
+      <Seo title={siteConfig.title} description={bio.join(" ")} />
       <section aria-labelledby="about" className="relative isolate overflow-hidden border-b border-line">
-        <div className="pointer-events-none absolute inset-0 -z-10 grid-bg mask-fade-b opacity-30" aria-hidden="true" />
-        <div className="container-max grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-4 py-8 sm:gap-x-12 sm:gap-y-5 sm:py-12">
-          <h1 id="about" className="scroll-mt-28 text-[clamp(1.8rem,8vw,2.25rem)] font-semibold tracking-tight sm:self-end sm:text-5xl lg:text-6xl">
+        <div className="pointer-events-none absolute inset-0 -z-10 grid-bg mask-fade-b opacity-[.15]" aria-hidden="true" />
+        <div className="container-tight grid max-w-[54rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-4 py-8 sm:gap-x-8 sm:py-11 md:gap-x-10 lg:py-14">
+          <h1 id="about" className="scroll-mt-28 text-[clamp(1.8rem,8vw,2.25rem)] font-semibold leading-[1.04] tracking-tight sm:self-end sm:text-5xl lg:text-[3.375rem]">
             {name}
           </h1>
           <img
@@ -18,11 +19,14 @@ export default function HomePage() {
             alt={`Portrait of ${name}`}
             width={2436}
             height={3265}
-            className="col-start-2 row-start-1 aspect-[3/4] w-16 rounded-xl border border-line object-cover shadow-soft sm:row-span-2 sm:w-36 sm:rounded-2xl lg:w-40"
+            className="col-start-2 row-start-1 aspect-[3/4] w-[4.5rem] rounded-xl border border-line object-cover shadow-soft sm:row-span-2 sm:w-36 sm:rounded-2xl md:w-44 lg:w-48"
           />
-          <p className="col-span-2 max-w-2xl self-start text-base leading-relaxed text-muted sm:col-span-1">
-            {bio}
-          </p>
+          <div className="col-span-2 space-y-3 self-start sm:col-span-1">
+            <p className="text-base font-medium leading-relaxed text-ink sm:text-[1.0625rem]">{intro}</p>
+            {projects.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-relaxed text-muted sm:text-balance">{paragraph}</p>
+            ))}
+          </div>
         </div>
       </section>
 

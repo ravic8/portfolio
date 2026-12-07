@@ -3,7 +3,11 @@ const email = "ravitejanb@gmail.com";
 export const siteConfig = {
   name: "Raviteja NB",
   title: "Raviteja NB — NIFTY Stream and v8",
-  bio: "I enjoy solving problems and following financial markets. I built NIFTY Stream to explore live order books and see how spreads and liquidity change throughout the trading day. I’m currently developing v8, an iPad tutor where students can work through JEE math problems by hand, check their answers, and get explanations when they’re stuck.",
+  bio: [
+    "I enjoy solving problems and following financial markets.",
+    "I built NIFTY Stream to explore live order books and see how spreads and liquidity change throughout the trading day.",
+    "I’m currently developing v8, an iPad tutor where students can work through JEE math problems by hand, check their answers, and get explanations when they’re stuck.",
+  ],
   demos: {
     stream: {
       title: "NIFTY Stream",
