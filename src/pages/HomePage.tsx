@@ -31,15 +31,6 @@ export default function HomePage() {
           <h2 id="demo-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Product demos</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <article className="card flex flex-col gap-3 border-accent/30">
-              <h3 className="text-lg font-semibold">{demos.v8.title}</h3>
-              <p className="text-sm leading-relaxed text-muted">{demos.v8.description}</p>
-              <div className="mt-auto pt-1">
-                <a href={demos.v8.request} className="btn btn-primary">
-                  Request a v8 walkthrough
-                </a>
-              </div>
-            </article>
-            <article className="card flex flex-col gap-3 border-accent/30">
               <h3 className="text-lg font-semibold">{demos.stream.title}</h3>
               <p className="text-sm leading-relaxed text-muted">{demos.stream.description}</p>
               <div className="mt-auto flex flex-wrap items-center gap-3 pt-1">
@@ -48,6 +39,18 @@ export default function HomePage() {
                 </a>
                 <a href={demos.stream.request} className="link-underline text-sm">
                   Request access
+                </a>
+              </div>
+            </article>
+            <article className="card flex flex-col gap-3 border-accent/30">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="text-lg font-semibold">{demos.v8.title}</h3>
+                <p className="text-xs font-medium text-muted">{demos.v8.status}</p>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">{demos.v8.description}</p>
+              <div className="mt-auto pt-1">
+                <a href={demos.v8.request} className="btn btn-primary">
+                  Request a v8 walkthrough
                 </a>
               </div>
             </article>
