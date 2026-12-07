@@ -5,12 +5,13 @@ export const siteConfig = {
   title: "Raviteja NB — NIFTY Stream and v8",
   bio: [
     "I enjoy solving problems and following financial markets.",
-    "I built NIFTY Stream to explore live order books and see how spreads and liquidity change throughout the trading day.",
+    "I built NIFTY Stream to study market microstructure by tracking live order-book depth, imbalances, and price moves.",
     "I’m currently developing v8, an iPad tutor where students can work through JEE math problems by hand, check their answers, and get explanations when they’re stuck.",
   ],
   demos: {
     stream: {
       title: "NIFTY Stream",
+      chain8Url: "https://chain8.org/",
       description:
         "Watch live Level 30 order books for all 50 NIFTY equities. Raw capture supports deterministic replay, and Prometheus tracks feed health.",
       live: "https://trade.chain8.org/data",

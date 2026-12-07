@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <ThemeToggle />
         </nav>
       </header>
-      <main id="main" className="scroll-mt-28" tabIndex={-1}>
+      <main id="main" className="container-max scroll-mt-28 space-y-8 pb-10 pt-6 sm:space-y-10 sm:pb-14 sm:pt-9" tabIndex={-1}>
         {children}
       </main>
     </div>
