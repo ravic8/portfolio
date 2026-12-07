@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    { "src": "^/projects(?:/.*)?$", "status": 404 },
+    { "src": "^/Raviteja_NB_AI_Systems_Engineer[.]pdf/?$", "status": 404 },
+    { "handle": "filesystem" }
+  ]
+}
