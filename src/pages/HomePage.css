@@ -311,7 +311,7 @@
 
   .hero-portrait {
     align-self: center;
-    width: 5.25rem;
+    width: 7.5rem;
     aspect-ratio: 1;
     object-position: 50% 65%;
   }
@@ -319,12 +319,12 @@
 
 @media (min-width: 640px) {
   .portfolio-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(10rem, 26%);
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 32%);
     gap: clamp(1.5rem, 5vw, 4rem);
   }
 
   .hero-portrait {
-    max-width: 15.5rem;
+    max-width: 20rem;
     justify-self: end;
   }
 }
