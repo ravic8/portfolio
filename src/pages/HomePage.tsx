@@ -58,10 +58,14 @@ export default function HomePage() {
       <section id="experience" aria-labelledby="experience-title" className="portfolio-section">
         <h2 id="experience-title" className="portfolio-section-title">Experience</h2>
         <div className="experience-list">
-          {experience.map(({ company, role, description }) => (
+          {experience.map(({ company, website, role, description }) => (
             <article key={company} className="experience-entry">
               <header>
-                <h3>{company}</h3>
+                <h3>
+                  <a className="link-underline" href={website} target="_blank" rel="noreferrer">
+                    {company} <span aria-hidden="true" className="text-sm text-faint">↗</span>
+                  </a>
+                </h3>
                 {role && <p className="experience-role">{role}</p>}
               </header>
               <p>{description}</p>
