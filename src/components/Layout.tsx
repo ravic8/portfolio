@@ -14,21 +14,29 @@ export default function Layout({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-xl">
         <nav
           aria-label="Main navigation"
-          className="container-max grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 md:flex md:justify-between"
+          className="container-max grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 sm:flex sm:justify-between"
         >
-          <a href="/" className="shrink-0 text-sm font-semibold tracking-tight">
+          <a href="/" className="shrink-0 text-[15px] font-bold tracking-tight">
             {siteConfig.name}
           </a>
-          <div className="order-last col-span-2 flex flex-wrap gap-x-5 gap-y-2 py-0.5 text-sm md:order-none">
-            <a href="#demos" className="text-muted hover:text-ink">Demos</a>
-            <a href="#education" className="text-muted hover:text-ink">Education &amp; skills</a>
+          <div className="order-last col-span-2 flex flex-wrap gap-x-3 gap-y-1 text-sm sm:order-none sm:gap-x-7">
+            <a href="#demos" className="py-2 text-muted hover:text-ink">Products</a>
+            <a href="#experience" className="py-2 text-muted hover:text-ink">Experience</a>
+            <a href="#education" className="py-2 text-muted hover:text-ink">Education</a>
+            <a href="#interests" className="py-2 text-muted hover:text-ink">Interests</a>
           </div>
           <ThemeToggle />
         </nav>
       </header>
-      <main id="main" className="container-max scroll-mt-28 space-y-8 pb-10 pt-6 sm:space-y-10 sm:pb-14 sm:pt-9" tabIndex={-1}>
+      <main id="main" className="container-max scroll-mt-28" tabIndex={-1}>
         {children}
       </main>
+      <footer className="container-max">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 text-sm">
+          <span className="text-muted">{siteConfig.name}</span>
+          <a href={`mailto:${siteConfig.email}`} className="link-underline">Get in touch</a>
+        </div>
+      </footer>
     </div>
   );
 }
