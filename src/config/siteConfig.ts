@@ -7,7 +7,7 @@ export const siteConfig = {
   description:
     "Raviteja NB builds agentic AI systems and real-time data platforms, with a focus on data engineering and APIs. Explore Chain8’s Lens and Stream and the v8 math tutor.",
   intro:
-    "I’m Raviteja NB, a full-stack engineer and IIT Madras graduate. I focus on data engineering and APIs, from collecting live data to building the tools agents use.",
+    "I am Raviteja NB, an IIT Madras graduate. I enjoy solving math and coding problems, and following financial markets.",
   products: {
     lens: {
       name: "Lens",
@@ -29,25 +29,25 @@ export const siteConfig = {
   currentProject: {
     name: "v8",
     description:
-      "I’m building an iPad tutor where students can work through JEE math problems by hand, check their answers, and get explanations when they’re stuck.",
+      "I am currently building v8, an iPad tutor where students can work through JEE math problems by hand, check their answers, and get explanations when they are stuck.",
     walkthrough: `mailto:${email}?subject=v8%20demo%20request`,
   },
   experience: [
     {
       company: "Selección Consulting",
       description:
-        "I build AI tools that help SAP consultants find information in project documents and prepare drafts for review and approval. I also make it easier for teams to trace where an AI workflow failed.",
+        "I build AI tools that help SAP consultants find information in project documents and prepare drafts they can review and approve. I also build tools that make it easier for teams to see where an AI workflow went wrong.",
     },
     {
       company: "QTRAMS",
       description:
-        "I designed ML pipelines to collect live data from fuel dispensers and ClickHouse analytics to help operators spot issues and trace their causes.",
+        "I designed ML pipelines that collect live data from fuel dispensers, with ClickHouse analytics so operators can spot issues and find what caused them.",
     },
     {
       company: "Chain8",
       role: "Co-founder & founding engineer",
       description:
-        "I built NIFTY Stream and use it to study live order books, track depth and imbalances, and follow price moves.",
+        "I co-founded Chain8 and built Stream and Lens as its founding engineer. I use Stream to study live order books and track depth, imbalances and price moves, and Lens to ask questions about past Nifty sessions.",
     },
   ],
   education: {
