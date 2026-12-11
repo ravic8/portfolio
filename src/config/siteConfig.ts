@@ -7,7 +7,7 @@ export const siteConfig = {
   description:
     "Raviteja NB builds agentic AI systems and real-time data platforms, with a focus on data engineering and APIs. Explore Chain8’s Lens and Stream and the v8 math tutor.",
   intro:
-    "I’m Raviteja NB, an IIT Madras graduate and the founding engineer behind Chain8’s Stream and Lens. I build AI agents and the real-time data systems they need, from live Nifty order books to ML pipelines for fuel dispensers, and I’m now building v8, an iPad tutor for JEE maths.",
+    "I’m Raviteja NB, an IIT Madras graduate and the founding engineer behind Chain8’s Stream and Lens. At Selección Consulting, I build agentic AI tools for enterprise SAP systems, and I have built real-time data platforms from live Nifty order books to ML pipelines for fuel dispensers. I’m now building v8, an iPad tutor for JEE maths.",
   products: {
     lens: {
       name: "Lens",
